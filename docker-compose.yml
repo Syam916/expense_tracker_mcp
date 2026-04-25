@@ -1,0 +1,12 @@
+services:
+  expense-tracker:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - expense_data:/data
+    environment:
+      - DB_PATH=/data/expenses.db
+
+volumes:
+  expense_data:

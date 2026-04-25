@@ -2,12 +2,9 @@ from fastmcp import FastMCP
 import os
 import aiosqlite  # Changed: sqlite3 → aiosqlite
 import tempfile
-# Use temporary directory which should be writable
-TEMP_DIR = tempfile.gettempdir()
-DB_PATH = os.path.join(TEMP_DIR, "expenses.db")
+# Database configuration
+DB_PATH = os.getenv("DB_PATH", os.path.join(tempfile.gettempdir(), "expenses.db"))
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
-
-print(f"Database path: {DB_PATH}")
 
 mcp = FastMCP("ExpenseTracker")
 
@@ -128,5 +125,6 @@ def categories():
 
 # Start the server
 if __name__ == "__main__":
-    mcp.run(transport="http", host="0.0.0.0", port=8000)
+    port = int(os.getenv("PORT", 8000))
+    mcp.run(transport="http", host="0.0.0.0", port=port)
     # mcp.run()
